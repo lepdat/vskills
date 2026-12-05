@@ -1,0 +1,21 @@
+{
+  "name": "vskills",
+  "owner": {
+    "name": "vskills"
+  },
+  "description": "Marketplace của vskills: bộ skill tiếng Việt cho agent lập trình.",
+  "plugins": [
+    {
+      "name": "vskills",
+      "source": "./",
+      "description": "Bộ skill tiếng Việt cho agent lập trình (grilling, spec/ticket, TDD, code review, domain modeling...).",
+      "category": "engineering",
+      "keywords": [
+        "vietnamese",
+        "engineering",
+        "skills",
+        "tdd"
+      ]
+    }
+  ]
+}

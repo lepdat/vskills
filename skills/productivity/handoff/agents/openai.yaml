@@ -1,0 +1,5 @@
+interface:
+  display_name: "Handoff"
+  short_description: "Nén một cuộc hội thoại thành tài liệu handoff"
+policy:
+  allow_implicit_invocation: false

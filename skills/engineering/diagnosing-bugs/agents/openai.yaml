@@ -1,0 +1,3 @@
+interface:
+  display_name: "Chẩn đoán bug"
+  short_description: "Chẩn đoán bug khó và regression"

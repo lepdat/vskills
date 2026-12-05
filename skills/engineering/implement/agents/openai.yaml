@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement"
+  short_description: "Làm công việc từ một spec hoặc các ticket"
+policy:
+  allow_implicit_invocation: false

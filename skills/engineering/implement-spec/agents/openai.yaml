@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement Spec"
+  short_description: "Triển khai thành code kết quả của /to-spec và /to-tickets."
+policy:
+  allow_implicit_invocation: false

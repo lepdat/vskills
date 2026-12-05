@@ -1,0 +1,5 @@
+interface:
+  display_name: "Cải thiện kiến trúc codebase"
+  short_description: "Tìm và hỏi vặn các cải tiến kiến trúc"
+policy:
+  allow_implicit_invocation: false

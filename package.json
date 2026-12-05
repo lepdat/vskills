@@ -1,0 +1,35 @@
+{
+  "name": "vskills",
+  "version": "1.0.0",
+  "description": "vskills: bộ skill tiếng Việt cho agent lập trình (Claude Code, Codex...): hỏi vặn kế hoạch, spec/ticket, TDD, debug, code review. Cài bằng npx.",
+  "type": "module",
+  "bin": {
+    "vskills": "bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    ".claude-plugin/",
+    "LICENSE",
+    "README.md",
+    "GLOSSARY.md",
+    "QUY-TAC-DICH.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "claude-code",
+    "agent-skills",
+    "skills",
+    "vietnamese",
+    "tieng-viet",
+    "codex",
+    "vskills"
+  ],
+  "license": "MIT"
+}

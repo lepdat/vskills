@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Spec"
+  short_description: "Biến một cuộc trò chuyện thành spec"
+policy:
+  allow_implicit_invocation: false
