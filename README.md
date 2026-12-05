@@ -14,6 +14,8 @@ Chọn **một** cách cho mỗi agent. Cài cả hai thì mỗi skill xuất hi
 npx vskills
 ```
 
+Chưa có trên npm thì cài thẳng từ GitHub: `npx github:lepdat/vskills` (nhận đủ các tuỳ chọn bên dưới).
+
 Mặc định cài 25 skill chính vào `~/.claude/skills`. Một số biến thể:
 
 ```bash
