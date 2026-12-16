@@ -1,0 +1,5 @@
+interface:
+  display_name: "Wait What"
+  short_description: "Nói lại đi: đơn giản hơn, kèm ngữ cảnh tôi đang thiếu"
+policy:
+  allow_implicit_invocation: false

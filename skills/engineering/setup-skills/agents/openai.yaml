@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Skills"
+  short_description: "Cấu hình repo cho bộ skill"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Questionnaire"
+  short_description: "Dồn câu hỏi vào một tài liệu để người khác trả lời"
+policy:
+  allow_implicit_invocation: false

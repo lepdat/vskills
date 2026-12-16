@@ -1,0 +1,91 @@
+---
+name: setup-pre-commit
+description: Cài pre-commit hook của Husky với lint-staged (Prettier), kiểm tra type và test trong repo hiện tại. Dùng khi người dùng muốn thêm pre-commit hook, cài Husky, cấu hình lint-staged, hoặc thêm format/typecheck/test lúc commit, hoặc nói "cài pre-commit", "chạy lint trước khi commit".
+---
+
+# Cài pre-commit hook
+
+## Skill này cài những gì
+
+- Pre-commit hook của **Husky**
+- **lint-staged** chạy Prettier trên mọi file đã stage
+- Cấu hình **Prettier** (nếu chưa có)
+- Các script **typecheck** và **test** trong pre-commit hook
+
+## Các bước
+
+### 1. Phát hiện package manager
+
+Kiểm tra `package-lock.json` (npm), `pnpm-lock.yaml` (pnpm), `yarn.lock` (yarn), `bun.lockb` (bun). Dùng cái nào đang có. Mặc định là npm nếu không rõ.
+
+### 2. Cài dependency
+
+Cài dưới dạng devDependencies:
+
+```
+husky lint-staged prettier
+```
+
+### 3. Khởi tạo Husky
+
+```bash
+npx husky init
+```
+
+Lệnh này tạo thư mục `.husky/` và thêm `prepare: "husky"` vào package.json.
+
+### 4. Tạo `.husky/pre-commit`
+
+Ghi file này (không cần shebang với Husky v9+):
+
+```
+npx lint-staged
+npm run typecheck
+npm run test
+```
+
+**Điều chỉnh**: Thay `npm` bằng package manager đã phát hiện. Nếu repo không có script `typecheck` hoặc `test` trong package.json, bỏ các dòng đó và báo cho người dùng.
+
+### 5. Tạo `.lintstagedrc`
+
+```json
+{
+  "*": "prettier --ignore-unknown --write"
+}
+```
+
+### 6. Tạo `.prettierrc` (nếu chưa có)
+
+Chỉ tạo nếu chưa có cấu hình Prettier nào. Dùng các giá trị mặc định sau:
+
+```json
+{
+  "useTabs": false,
+  "tabWidth": 2,
+  "printWidth": 80,
+  "singleQuote": false,
+  "trailingComma": "es5",
+  "semi": true,
+  "arrowParens": "always"
+}
+```
+
+### 7. Kiểm chứng
+
+- [ ] `.husky/pre-commit` tồn tại và có quyền thực thi
+- [ ] `.lintstagedrc` tồn tại
+- [ ] Script `prepare` trong package.json là `"husky"`
+- [ ] Cấu hình `prettier` tồn tại
+- [ ] Chạy `npx lint-staged` để kiểm chứng nó chạy được
+
+### 8. Commit
+
+Stage mọi file đã sửa/tạo và commit với message: `Add pre-commit hooks (husky + lint-staged + prettier)`
+
+Việc này sẽ chạy qua chính các pre-commit hook mới: một smoke test tốt để biết mọi thứ hoạt động.
+
+## Ghi chú
+
+- Husky v9+ không cần shebang trong file hook
+- `prettier --ignore-unknown` bỏ qua các file Prettier không parse được (ảnh, v.v.)
+- Pre-commit chạy lint-staged trước (nhanh, chỉ file đã stage), rồi mới typecheck và test toàn bộ

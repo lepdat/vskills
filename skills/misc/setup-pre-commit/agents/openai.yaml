@@ -1,0 +1,3 @@
+interface:
+  display_name: "Cài pre-commit"
+  short_description: "Thêm các bước kiểm tra chất lượng trước commit"

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Wayfinder"
+  short_description: "Vẽ một việc lớn thành map các ticket quyết định"
+policy:
+  allow_implicit_invocation: false

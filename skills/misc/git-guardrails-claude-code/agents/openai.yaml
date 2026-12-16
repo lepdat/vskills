@@ -1,0 +1,3 @@
+interface:
+  display_name: "Rào chắn git cho Claude Code"
+  short_description: "Chặn các lệnh git nguy hiểm"

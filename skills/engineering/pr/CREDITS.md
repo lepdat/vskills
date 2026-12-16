@@ -1,0 +1,3 @@
+# Ghi công
+
+Danh sách các kiểu hình minh hoạ trong section **Summary** (pseudocode, cây lời gọi, cây component, cây file, Mermaid, diff) và hướng dẫn đặt chúng đến từ skill [`show-me`](https://github.com/humanlayer/humanlayer) của [Dex Horthy](https://github.com/dexhorthy), được chép lại gần như nguyên văn và nhắm vào một diff thay vì một cuộc trò chuyện đang diễn ra. `pr` không phụ thuộc vào `show-me` như một skill (nó không nằm trong repo này, và một phụ thuộc cứng sẽ làm hỏng việc cài đặt độc lập), nên nội dung được chép vào thay vì trỏ tới; file này là phần ghi công mà một phụ thuộc lẽ ra sẽ mang theo.

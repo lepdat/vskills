@@ -1,0 +1,27 @@
+# Đóng góp cho vskills
+
+## Sửa nội dung skill
+
+- Mỗi skill nằm ở `skills/<nhóm>/<tên>/SKILL.md`. Sửa thẳng file đó.
+- Dịch theo [QUY-TAC-DICH.md](QUY-TAC-DICH.md) và [GLOSSARY.md](GLOSSARY.md).
+- Không đổi `name:` trong frontmatter, tên thư mục hay tên lệnh `/...`: skill khác gọi theo đúng chữ đó.
+- Thêm skill mới thì khai báo đường dẫn trong `.claude-plugin/plugin.json`.
+
+## Kiểm tra
+
+```bash
+npm test               # frontmatter + installer
+claude plugin validate .
+```
+
+## Phát hành (người duy trì)
+
+1. Tăng `version` ở `package.json`, `.claude-plugin/plugin.json` và `.claude-plugin/marketplace.json`.
+2. Chạy:
+
+```bash
+npm test
+npm pack --dry-run     # xem file sẽ lên npm
+npm publish            # cần npm login
+git push
+```
