@@ -92,3 +92,16 @@ test("-p -a all không cài trùng .agents/skills hai lần", () => {
   assert.ok(fs.existsSync(path.join(h, ".agents", "skills", "tdd", "SKILL.md")));
   assert.match(out, /Xong: 2 lượt cài/);
 });
+
+test("không file nào trong gói npm dùng CRLF (npm đóng gói từ working tree, không qua .gitattributes)", () => {
+  const bad = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.(md|sh|mjs|json|yaml)$/.test(e.name) && fs.readFileSync(p, "utf8").includes("\r\n")) bad.push(path.relative(ROOT, p));
+    }
+  };
+  for (const d of ["bin", "skills", ".claude-plugin"]) walk(path.join(ROOT, d));
+  assert.deepEqual(bad, [], "Có file CRLF; sửa bằng: rm <file> && git checkout -- <file>");
+});
