@@ -1,6 +1,6 @@
 {
   "name": "@devlepdat/vskills",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "vskills: bộ skill tiếng Việt cho agent lập trình (Claude Code, Codex...): hỏi vặn kế hoạch, spec/ticket, TDD, debug, code review. Cài bằng npx.",
   "type": "module",
   "bin": {

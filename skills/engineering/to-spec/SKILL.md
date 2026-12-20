@@ -28,7 +28,7 @@ Vấn đề người dùng đang gặp, từ góc nhìn của người dùng.
 
 Giải pháp cho vấn đề, từ góc nhìn của người dùng.
 
-## User story
+## Các user story
 
 Một danh sách user story DÀI, có đánh số. Mỗi user story phải theo định dạng:
 

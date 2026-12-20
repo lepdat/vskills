@@ -59,7 +59,7 @@ Lặp lại cho tới khi người dùng duyệt phương án chia.
 
 Đăng các ticket đã được duyệt. **Cách đăng** tuỳ vào tracker mà `/setup-skills` đã cấu hình; ticket thì giống nhau, chỉ hình dạng của các cạnh chặn là khác:
 
-- **File cục bộ** → ghi mỗi ticket một file tại `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, đánh số từ `01` theo thứ tự phụ thuộc (ticket chặn đứng trước). Mục "Blocked by" của mỗi file liệt kê số/tiêu đề các ticket nó phụ thuộc. Dùng template file theo ticket bên dưới: mỗi ticket một file, không bao giờ gộp thành một file chung.
+- **File cục bộ** → ghi mỗi ticket một file tại `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, đánh số từ `01` theo thứ tự phụ thuộc (ticket chặn đứng trước). Dòng `Blocked by:` của mỗi file liệt kê số/tiêu đề các ticket nó phụ thuộc. Dùng template file theo ticket bên dưới: mỗi ticket một file, không bao giờ gộp thành một file chung.
 - **Một issue tracker thật (GitHub, Linear, …)** → đăng mỗi ticket một issue theo thứ tự phụ thuộc (ticket chặn đứng trước) để các cạnh chặn của mỗi ticket tham chiếu được tới định danh thật. Dùng quan hệ chặn gốc của nền tảng nếu có; nếu không, đặt "Blocked by" của mỗi ticket là các issue chặn nó. Nếu nguồn là một issue có sẵn, biến mỗi ticket thành sub-issue của nó (theo thao tác trong tài liệu tracker). Gắn label triage `ready-for-agent` trừ khi được chỉ dẫn khác; các ticket vốn được thiết kế để agent nhận làm được.
 
 Xử lý theo **frontier**: bất kỳ ticket nào mà mọi ticket chặn nó đã xong. Với một chuỗi thuần tuyến tính, nghĩa là từ trên xuống dưới.
@@ -68,11 +68,11 @@ KHÔNG đóng hay sửa bất kỳ issue cha nào.
 
 <local-ticket-template>
 
-# <NN>: <Ticket title>
+# <NN>: <Tiêu đề ticket>
 
-**What to build:** hành vi end-to-end mà ticket này làm cho chạy được, nhìn từ góc độ người dùng, không phải danh sách triển khai theo từng tầng.
+**Cần làm gì:** hành vi end-to-end mà ticket này làm cho chạy được, nhìn từ góc độ người dùng, không phải danh sách triển khai theo từng tầng.
 
-**Blocked by:** số/tiêu đề của các ticket là điều kiện của ticket này, hoặc "None (can start immediately)".
+**Blocked by:** số/tiêu đề của các ticket là điều kiện của ticket này, hoặc "Không có (bắt đầu được ngay)".
 
 **Status:** ready-for-agent
 
@@ -83,22 +83,22 @@ KHÔNG đóng hay sửa bất kỳ issue cha nào.
 
 <issue-template>
 
-## Parent (tuỳ chọn)
+## Issue cha (tuỳ chọn)
 
 Tham chiếu tới issue cha trên tracker (nếu nguồn là một issue có sẵn, nếu không thì bỏ section này).
 
-## What to build
+## Cần làm gì
 
 Hành vi end-to-end mà ticket này làm cho chạy được, nhìn từ góc độ người dùng, không phải triển khai theo từng tầng.
 
-## Acceptance criteria
+## Tiêu chí nghiệm thu
 
 - [ ] Tiêu chí 1
 - [ ] Tiêu chí 2
 
 ## Blocked by
 
-- Tham chiếu tới từng ticket chặn, hoặc "None (can start immediately)". Bỏ section này khi các ticket chặn đã được đặt bằng cạnh gốc.
+- Tham chiếu tới từng ticket chặn, hoặc "Không có (bắt đầu được ngay)". Bỏ section này khi các ticket chặn đã được đặt bằng cạnh gốc.
 
 </issue-template>
 

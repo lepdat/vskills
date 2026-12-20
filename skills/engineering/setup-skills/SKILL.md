@@ -111,13 +111,13 @@ Khối cần ghi:
 
 ### Language & voice
 
-- Tài liệu skill tạo ra (spec, ticket, PR, ADR, glossary, ghi chú triage): viết bằng [tiếng Việt | tiếng Anh]. Nhãn cấu trúc mà skill khác đọc lại (heading `## Agent skills`, wayfinder map, `## Agent Brief`, `## Triage Notes`, label, `Status:`, `Blocked by:`) luôn giữ tiếng Anh.
+- Tài liệu skill tạo ra (spec, ticket, PR, ADR, glossary, ghi chú triage): viết bằng [tiếng Việt | tiếng Anh]. Nhãn cấu trúc mà skill khác đọc lại (heading `## Agent skills`, wayfinder map, `## Agent Brief`, `## Triage Notes`, label, `Status:`, `Blocked by:`) luôn giữ tiếng Anh. Mọi heading và nhãn hiển thị khác trong template (vd. "Cần làm gì", "Tiêu chí nghiệm thu", dòng tuyên bố AI của triage) viết theo ngôn ngữ tài liệu đã chọn ở trên.
 - Trò chuyện với người dùng: tiếng Việt, như đồng nghiệp. Xưng "mình", gọi "bạn". Câu ngắn, vào thẳng việc, không rào đón, không khen xã giao. Thuật ngữ dev quen dùng (spec, ticket, PR, test, refactor...) để nguyên tiếng Anh.
 ```
 
 Khối con `### Language & voice` luôn được ghi, kể cả khi người dùng chấp nhận mặc định.
 
-Trên GitLab, kết thúc phần tóm tắt `### Issue tracker` bằng câu: "Write merge request (MR) descriptions with the `pr` skill."
+Trên GitLab, kết thúc phần tóm tắt `### Issue tracker` bằng câu: "Viết mô tả merge request (MR) bằng skill `pr`."
 
 Chỉ đưa khối con `### Triage labels` vào, và chỉ ghi `docs/agents/triage-labels.md`, khi `triage` đã cài và Section B đã chạy. Nếu không thì bỏ cả hai.
 

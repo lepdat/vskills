@@ -68,7 +68,7 @@ Một phiên **nhận** (claim) một ticket bằng cách assign nó cho dev đa
 
 Quan hệ chặn dùng quan hệ dependency **gốc** của tracker: điều này thiết yếu vì nó hiển thị frontier một cách _trực quan_ ngay trong UI của tracker, nên con người thấy được cái gì đang lấy được mà không cần mở map. Chỉ tracker nào thiếu quan hệ chặn gốc mới quay về dùng quy ước ghi trong body. Một ticket **được gỡ chặn** khi mọi ticket chặn nó đã đóng; **frontier** là các ticket con đang mở, không bị chặn, chưa ai nhận, tức mép của vùng đã biết.
 
-Câu trả lời không nằm trong body; nó được ghi lại khi giải quyết (xem [Work through the map](#work-through-the-map)). Các asset tạo ra trong lúc giải quyết ticket được gắn link từ issue, không dán vào.
+Câu trả lời không nằm trong body; nó được ghi lại khi giải quyết (xem [Xử lý map](#xử-lý-map)). Các asset tạo ra trong lúc giải quyết ticket được gắn link từ issue, không dán vào.
 
 ## Ticket Types
 
@@ -115,9 +115,9 @@ Người dùng gọi kèm một ý tưởng còn lỏng lẻo.
 5. **Phóng các subagent research.** Với mỗi ticket `research` vừa tạo, khởi chạy một subagent với context window mới, gọi Skill tool với "research" để giải quyết nó song song, ghi kết quả lên một branch dùng-xong-bỏ `research/<name>` với một context pointer từ ticket. Push branch nhưng không mở PR: nó không bao giờ được merge.
 6. Dừng: vẽ map là việc của một phiên; nó không tự tay giải quyết ticket nào.
 
-### Work through the map
+### Xử lý map
 
-(Xử lý map.) Người dùng gọi kèm một map (URL hoặc số). Ticket là **tuỳ chọn**: nếu không có, bạn là người chọn quyết định tiếp theo, không phải người dùng.
+Người dùng gọi kèm một map (URL hoặc số). Ticket là **tuỳ chọn**: nếu không có, bạn là người chọn quyết định tiếp theo, không phải người dùng.
 
 1. Nạp **map**: cái nhìn độ phân giải thấp, không phải body của mọi ticket.
 2. Chọn ticket. Nếu người dùng đã nêu tên một ticket, dùng nó. Nếu không, lấy ticket frontier đầu tiên theo thứ tự. **Nhận nó**: assign cho chính bạn trước khi làm bất cứ gì.

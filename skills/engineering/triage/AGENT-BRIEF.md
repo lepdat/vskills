@@ -41,28 +41,28 @@ Nói rõ cái gì ngoài phạm vi. Việc này ngăn agent mạ vàng (làm th�
 ```markdown
 ## Agent Brief
 
-**Category:** bug / enhancement
-**Summary:** mô tả một dòng về việc cần xảy ra
+**Phân loại:** bug / enhancement
+**Tóm tắt:** mô tả một dòng về việc cần xảy ra
 
-**Current behavior:**
+**Hành vi hiện tại:**
 Mô tả chuyện đang xảy ra hiện giờ. Với bug, đây là hành vi bị hỏng.
 Với enhancement, đây là hiện trạng mà tính năng sẽ xây lên trên.
 
-**Desired behavior:**
+**Hành vi mong muốn:**
 Mô tả điều nên xảy ra sau khi agent làm xong.
 Cụ thể về các trường hợp biên và điều kiện lỗi.
 
-**Key interfaces:**
+**Interface chính:**
 - `TypeName`: cái gì cần thay đổi và vì sao
 - Kiểu trả về của `functionName()`: hiện trả về gì so với lẽ ra phải trả về gì
 - Hình dạng config: các tuỳ chọn cấu hình mới cần thêm
 
-**Acceptance criteria:**
+**Tiêu chí nghiệm thu:**
 - [ ] Tiêu chí 1 cụ thể, test được
 - [ ] Tiêu chí 2 cụ thể, test được
 - [ ] Tiêu chí 3 cụ thể, test được
 
-**Out of scope:**
+**Ngoài phạm vi:**
 - Thứ KHÔNG được thay đổi hay xử lý trong issue này
 - Tính năng kề bên có vẻ liên quan nhưng là việc riêng
 ```
@@ -74,31 +74,31 @@ Cụ thể về các trường hợp biên và điều kiện lỗi.
 ```markdown
 ## Agent Brief
 
-**Category:** bug
-**Summary:** Cắt ngắn description của skill bị cắt giữa chữ, tạo ra đầu ra hỏng
+**Phân loại:** bug
+**Tóm tắt:** Cắt ngắn description của skill bị cắt giữa chữ, tạo ra đầu ra hỏng
 
-**Current behavior:**
+**Hành vi hiện tại:**
 Khi description của skill vượt quá 1024 ký tự, nó bị cắt đúng ở ký tự thứ
 1024 bất kể ranh giới từ. Kết quả là các description kết thúc giữa chừng
 một từ (vd. "Use when the user wants to confi").
 
-**Desired behavior:**
+**Hành vi mong muốn:**
 Việc cắt ngắn nên ngắt ở ranh giới từ cuối cùng trước 1024 ký tự
 và nối thêm "..." để báo là đã bị cắt.
 
-**Key interfaces:**
+**Interface chính:**
 - Trường `description` của kiểu `SkillMetadata`: không cần đổi kiểu,
   nhưng logic kiểm tra/xử lý điền vào nó phải tôn trọng ranh giới từ
 - Bất kỳ hàm nào đọc frontmatter của SKILL.md và trích ra description
 
-**Acceptance criteria:**
+**Tiêu chí nghiệm thu:**
 - [ ] Description dưới 1024 ký tự giữ nguyên
 - [ ] Description trên 1024 ký tự bị cắt ở ranh giới từ cuối cùng
       trước 1024 ký tự
 - [ ] Description bị cắt kết thúc bằng "..."
 - [ ] Tổng độ dài tính cả "..." không vượt quá 1024 ký tự
 
-**Out of scope:**
+**Ngoài phạm vi:**
 - Thay đổi chính giới hạn 1024 ký tự
 - Hỗ trợ description nhiều dòng
 ```
@@ -108,37 +108,37 @@ và nối thêm "..." để báo là đã bị cắt.
 ```markdown
 ## Agent Brief
 
-**Category:** enhancement
-**Summary:** Thêm hỗ trợ thư mục `.out-of-scope/` để theo dõi các yêu cầu tính năng bị từ chối
+**Phân loại:** enhancement
+**Tóm tắt:** Thêm hỗ trợ thư mục `.out-of-scope/` để theo dõi các yêu cầu tính năng bị từ chối
 
-**Current behavior:**
+**Hành vi hiện tại:**
 Khi một yêu cầu tính năng bị từ chối, issue bị đóng với label `wontfix`
 và một comment. Không có bản ghi lâu dài nào về quyết định hay lập luận.
 Các yêu cầu tương tự sau này buộc maintainer phải nhớ lại hoặc tìm lại
 cuộc thảo luận trước.
 
-**Desired behavior:**
+**Hành vi mong muốn:**
 Các yêu cầu tính năng bị từ chối nên được ghi lại trong các file
 `.out-of-scope/<concept>.md`, lưu quyết định, lập luận, và link tới mọi
 issue đã yêu cầu tính năng đó. Khi triage issue mới, phải kiểm tra
 các file này xem có khớp không.
 
-**Key interfaces:**
+**Interface chính:**
 - Định dạng file Markdown trong `.out-of-scope/`: mỗi file nên có một
-  heading `# Concept Name`, một dòng `**Decision:**`, một dòng `**Reason:**`,
-  và một danh sách `**Prior requests:**` kèm link issue
+  heading `# Tên khái niệm`, một dòng `**Quyết định:**`, một dòng `**Lý do:**`,
+  và một danh sách `**Các lần yêu cầu trước:**` kèm link issue
 - Quy trình triage nên đọc mọi file `.out-of-scope/*.md` từ sớm
   và so khớp issue mới với chúng theo độ giống về khái niệm
 
-**Acceptance criteria:**
+**Tiêu chí nghiệm thu:**
 - [ ] Đóng một tính năng là wontfix sẽ tạo/cập nhật một file trong `.out-of-scope/`
 - [ ] File có quyết định, lập luận, và link tới issue đã đóng
 - [ ] Nếu đã có file `.out-of-scope/` khớp, issue mới được nối vào
-      danh sách "Prior requests" của nó thay vì tạo bản trùng
+      danh sách "Các lần yêu cầu trước" của nó thay vì tạo bản trùng
 - [ ] Trong lúc triage, các file `.out-of-scope/` hiện có được kiểm tra và
       đưa ra khi một issue mới khớp với một lần từ chối trước
 
-**Out of scope:**
+**Ngoài phạm vi:**
 - So khớp tự động (con người xác nhận việc khớp)
 - Mở lại các tính năng đã bị từ chối trước đây
 - Báo cáo bug (chỉ enhancement bị từ chối mới vào `.out-of-scope/`)
@@ -146,37 +146,37 @@ các file này xem có khớp không.
 
 ### Agent brief tốt (PR)
 
-Với PR, "Current behavior" mô tả trạng thái của diff, và brief yêu cầu agent hoàn thiện hoặc sửa nó thay vì build từ đầu.
+Với PR, "Hành vi hiện tại" mô tả trạng thái của diff, và brief yêu cầu agent hoàn thiện hoặc sửa nó thay vì build từ đầu.
 
 ```markdown
 ## Agent Brief
 
-**Category:** enhancement
-**Summary:** Hoàn thiện cờ đầu ra `--json` của người đóng góp cho `triage list`
+**Phân loại:** enhancement
+**Tóm tắt:** Hoàn thiện cờ đầu ra `--json` của người đóng góp cho `triage list`
 
-**Current behavior:**
+**Hành vi hiện tại:**
 PR thêm cờ `--json` để tuần tự hoá danh sách issue thành JSON. Đường chạy
 thuận đã chạy và diff khớp với cấu trúc lệnh của dự án. Còn hai chỗ hổng:
 lỗi vẫn được in dưới dạng chữ cho người đọc (không phải JSON), và cờ mới
 chưa có test nào.
 
-**Desired behavior:**
+**Hành vi mong muốn:**
 Với `--json`, mọi đầu ra (kể cả lỗi) đều là JSON hợp lệ trên stdout,
 và exit code của lệnh không đổi. Đầu ra dạng chữ cho người đọc hiện có
 giữ nguyên khi không có cờ.
 
-**Key interfaces:**
+**Interface chính:**
 - Đường xử lý lỗi của lệnh nên xuất `{ "error": string }` khi có `--json`
   thay vì thông báo lỗi dạng chữ thường
 - Dùng lại serializer mà PR đã thêm; đừng tạo cái thứ hai
 
-**Acceptance criteria:**
+**Tiêu chí nghiệm thu:**
 - [ ] `triage list --json` xuất JSON hợp lệ cho cả trường hợp thành công lẫn lỗi
 - [ ] Exit code khớp với lệnh không dùng JSON
 - [ ] Có một test bao phủ đầu ra thành công của `--json` và một trường hợp lỗi
 - [ ] Đầu ra mặc định (không JSON) không đổi đến từng byte
 
-**Out of scope:**
+**Ngoài phạm vi:**
 - Thêm `--json` cho bất kỳ lệnh nào khác
 - Thay đổi hình dạng JSON của payload thành công mà PR đã định nghĩa
 ```
@@ -186,15 +186,15 @@ giữ nguyên khi không có cờ.
 ```markdown
 ## Agent Brief
 
-**Summary:** Sửa bug triage
+**Tóm tắt:** Sửa bug triage
 
-**What to do:**
+**Cần làm:**
 Cái triage bị hỏng. Xem file chính rồi sửa đi.
 Hàm quanh dòng 150 có vấn đề.
 
-**Files to change:**
-- src/triage/handler.ts (line 150)
-- src/types.ts (line 42)
+**File cần sửa:**
+- src/triage/handler.ts (dòng 150)
+- src/types.ts (dòng 42)
 ```
 
 Cái này tệ vì:

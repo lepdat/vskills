@@ -39,18 +39,18 @@ là soạn nội dung. Theme là mối quan tâm của các bên dùng phía sau
 người nhúng hoặc phân phối lại đầu ra.
 
 ```ts
-// The current ThemeConfig interface is not designed for runtime switching:
+// ThemeConfig hiện tại không được thiết kế để đổi theme lúc runtime:
 interface ThemeConfig {
-  colors: ColorPalette; // single palette, resolved at build time
+  colors: ColorPalette; // một bảng màu duy nhất, chốt lúc build
   fonts: FontStack;
 }
 ```
 
-## Prior requests
+## Các lần yêu cầu trước
 
-- #42: "Add dark mode support"
-- #87: "Night theme for accessibility"
-- #134: "Dark theme option"
+- #42: "Thêm hỗ trợ dark mode"
+- #87: "Theme ban đêm cho người khiếm thị"
+- #134: "Tuỳ chọn theme tối"
 ```
 
 ### Đặt tên file
@@ -77,7 +77,7 @@ Trong lúc triage (Bước 1: Thu thập context), đọc mọi file trong `.out
 
 Maintainer có thể:
 
-- **Xác nhận**: issue mới được thêm vào danh sách "Prior requests" của file đã có, rồi đóng
+- **Xác nhận**: issue mới được thêm vào danh sách "Các lần yêu cầu trước" của file đã có (file cũ có thể đặt tên `## Prior requests`, coi như cùng mục), rồi đóng
 - **Cân nhắc lại**: file out-of-scope bị xoá hoặc cập nhật, và issue đi tiếp qua triage bình thường
 - **Không đồng ý**: các issue có liên quan nhưng khác nhau, tiếp tục triage bình thường
 
@@ -91,7 +91,7 @@ Luồng xử lý:
 
 1. Maintainer quyết định một yêu cầu tính năng nằm ngoài phạm vi
 2. Kiểm tra xem đã có file `.out-of-scope/` khớp chưa
-3. Nếu có: thêm issue mới vào danh sách "Prior requests"
+3. Nếu có: thêm issue mới vào danh sách "Các lần yêu cầu trước"
 4. Nếu chưa: tạo file mới với tên khái niệm, quyết định, lý do, và yêu cầu đầu tiên
 5. Đăng comment lên issue giải thích quyết định và nhắc tới file `.out-of-scope/`
 6. Đóng issue với label `wontfix`
