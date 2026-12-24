@@ -16,6 +16,8 @@ description: Cài pre-commit hook của Husky với lint-staged (Prettier), ki�
 
 ### 1. Phát hiện package manager
 
+Trước khi động vào bất cứ gì, chạy `git status` và ghi lại những thay đổi đã có sẵn: bước 8 cần tới nó.
+
 Kiểm tra `package-lock.json` (npm), `pnpm-lock.yaml` (pnpm), `yarn.lock` (yarn), `bun.lockb` (bun). Dùng cái nào đang có. Mặc định là npm nếu không rõ.
 
 ### 2. Cài dependency
@@ -80,7 +82,11 @@ Chỉ tạo nếu chưa có cấu hình Prettier nào. Dùng các giá trị m�
 
 ### 8. Commit
 
-Stage mọi file đã sửa/tạo và commit với message: `Add pre-commit hooks (husky + lint-staged + prettier)`
+Chỉ commit những file skill này đã tạo hoặc sửa: `git add` đích danh từng file (gồm `package.json` và lockfile), không bao giờ `git add .`, `git add -A` hay `git commit -a`.
+
+So với `git status` đã ghi lại ở bước 1. Nếu lúc đó đã có thay đổi được stage, hoặc một file skill này sửa vốn đã có thay đổi dở của người dùng, đừng commit: liệt kê các file skill đã động vào và để người dùng quyết định.
+
+Commit với message: `Add pre-commit hooks (husky + lint-staged + prettier)`
 
 Việc này sẽ chạy qua chính các pre-commit hook mới: một smoke test tốt để biết mọi thứ hoạt động.
 
