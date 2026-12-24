@@ -74,7 +74,7 @@ Câu trả lời không nằm trong body; nó được ghi lại khi giải quy�
 
 Mỗi ticket hoặc là **HITL** (human in the loop, làm _cùng_ một con người tự nói lên ý mình) hoặc là **AFK**, do agent tự dẫn dắt một mình. Ticket HITL chỉ được giải quyết qua cuộc trao đổi trực tiếp đó; agent không bao giờ đứng ra thay phần của con người (một agent hỏi vặn mà tự trả lời câu hỏi của chính nó là đã phá vỡ điều này).
 
-- **Research** (AFK): đọc tài liệu, API bên thứ ba, hoặc tài nguyên cục bộ như knowledge base để tìm ra một sự thật mà một quyết định đang chờ. Được giải quyết bởi một subagent gọi Skill tool với "research". Dùng khi cần kiến thức nằm ngoài thư mục làm việc hiện tại.
+- **Research** (AFK): đọc tài liệu, API bên thứ ba, hoặc tài nguyên cục bộ như knowledge base để tìm ra một sự thật mà một quyết định đang chờ. Được giải quyết bởi một subagent gọi Skill tool với "research". Nó luôn chặn một ticket grilling, nơi các phát hiện được đem ra bàn. Dùng khi cần kiến thức nằm ngoài thư mục làm việc hiện tại.
 - **Prototype** (HITL): gọi Skill tool với "prototype". Gắn link prototype như một asset. Dùng khi câu hỏi then chốt là "nó nên trông thế nào" hay "nó nên hành xử thế nào".
 - **Grilling** (HITL): trò chuyện. Trường hợp mặc định. Luôn gọi Skill tool hai lần, cho "grilling" và "domain-modeling".
 - **Task** (HITL hoặc AFK): việc thủ công phải làm xong trước khi có thể đưa ra một _quyết định_: không có gì để quyết, để làm prototype hay để research, nhưng cuộc thảo luận bị chặn cho tới khi việc đó xong. Đăng ký một dịch vụ để đánh giá API của nó, cấp quyền truy cập, chuyển dữ liệu để nhìn được hình dạng của nó. Đây là loại duy nhất _làm_ thay vì quyết, và nó có chỗ đứng nhờ gỡ chặn một quyết định, không phải nhờ mang tới đích. Agent tự dẫn dắt một mình khi có thể (AFK); nếu không thì đưa cho con người một checklist chính xác (HITL). Được giải quyết khi việc đã xong; câu trả lời ghi lại những gì đã làm và mọi sự thật phát sinh (chỗ lưu credentials, URL mới, số dòng) mà các ticket sau phụ thuộc vào.
@@ -120,9 +120,9 @@ Người dùng gọi kèm một ý tưởng còn lỏng lẻo.
 Người dùng gọi kèm một map (URL hoặc số). Ticket là **tuỳ chọn**: nếu không có, bạn là người chọn quyết định tiếp theo, không phải người dùng.
 
 1. Nạp **map**: cái nhìn độ phân giải thấp, không phải body của mọi ticket.
-2. Chọn ticket. Nếu người dùng đã nêu tên một ticket, dùng nó. Nếu không, lấy ticket frontier đầu tiên theo thứ tự. **Nhận nó**: assign cho chính bạn trước khi làm bất cứ gì.
+2. Chọn ticket. Nếu người dùng đã nêu tên một ticket, dùng nó. Nếu không, lấy ticket frontier đầu tiên theo thứ tự; nếu không còn ticket nào, hỏi người dùng cách biến **Not yet specified** thành ticket: map chưa xong cho tới khi mục đó trống. **Nhận nó**: assign cho chính bạn trước khi làm bất cứ gì.
 3. Giải quyết nó theo loại mà label `wayfinder:<type>` của nó chỉ định (xem [Ticket Types](#ticket-types)). Đọc label, không chỉ đọc body: body không bao giờ ghi loại. **Zoom khi cần**: lấy toàn bộ body của bất kỳ ticket liên quan hoặc đã đóng nào khi cần; gọi Skill tool cho những skill mà khối `## Notes` nêu tên. Nếu phân vân, gọi Skill tool hai lần, cho "grilling" và "domain-modeling".
-4. Ghi lại lời giải: đăng câu trả lời thành một **comment giải quyết**, **đóng** issue, và **nối thêm một context pointer** vào Decisions-so-far của map.
+4. Ghi lại lời giải: đăng câu trả lời thành một **comment giải quyết**, **đóng** issue, và **thêm một context pointer** dưới heading `## Decisions so far` của map.
 5. Thêm các ticket mới lộ ra (tạo-rồi-nối); cho tốt nghiệp phần sương mù mà câu trả lời đã khiến đặc tả được, xoá từng mảng đã tốt nghiệp khỏi **Not yet specified** để nó chỉ còn tồn tại dưới dạng ticket mới. Nếu câu trả lời cho thấy một ticket (ticket này hoặc ticket khác) nằm quá đích, **xác định nó là ngoài phạm vi** thay vì giải quyết nó trên lộ trình. Nếu quyết định làm mất hiệu lực các phần khác của map, cập nhật hoặc xoá các ticket đó.
 
 Người dùng có thể chạy song song các ticket không bị chặn, nên hãy tính tới việc các phiên khác đang sửa tracker cùng lúc.

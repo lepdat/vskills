@@ -27,4 +27,4 @@ Dùng bởi `/wayfinder`. **Map** là một file, với mỗi ticket là một f
 - **Blocking**: một dòng `Blocked by: NN, NN` gần đầu file. Một ticket được gỡ chặn khi mọi file nó liệt kê đều `resolved`.
 - **Frontier**: quét `.scratch/<effort>/issues/` tìm các file đang mở, không bị chặn và chưa ai nhận; file có số nhỏ nhất được chọn.
 - **Claim**: đặt `Status: claimed` và lưu lại trước khi làm bất cứ việc gì.
-- **Resolve**: nối câu trả lời vào dưới heading `## Answer`, đặt `Status: resolved`, rồi nối thêm một context pointer (tóm ý + link) vào Decisions-so-far của map trong `map.md`.
+- **Resolve**: nối câu trả lời vào dưới heading `## Answer`, đặt `Status: resolved`, rồi thêm một context pointer (tóm ý + link) dưới heading `## Decisions so far` trong `map.md`.

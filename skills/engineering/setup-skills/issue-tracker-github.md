@@ -47,4 +47,4 @@ Dùng bởi `/wayfinder`. **Map** là một issue duy nhất, với các issue *
 - **Blocking**: xem **Blocking** trong phần Quy ước.
 - **Frontier query**: liệt kê các sub-issue còn mở của map, chưa ai được assign và không còn issue chặn đang mở, theo thứ tự trong map; cái đứng đầu được chọn. `gh api --paginate repos/{owner}/{repo}/issues/<map>/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\(.number) \(.title)"'`. Nếu không có sub-issue, đọc các issue con từ task list của map, và loại những cái đã có người được assign hoặc có issue đang mở trong dòng `Blocked by`.
 - **Claim**: `gh issue edit <n> --add-assignee @me`, thao tác ghi đầu tiên của phiên.
-- **Resolve**: `gh issue comment <n> --body "<answer>"`, rồi `gh issue close <n>`, rồi nối thêm một context pointer (tóm ý + link) vào Decisions-so-far của map.
+- **Resolve**: `gh issue comment <n> --body "<answer>"`, rồi `gh issue close <n>`, rồi thêm một context pointer (tóm ý + link) dưới heading `## Decisions so far` của map.

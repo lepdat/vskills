@@ -23,7 +23,7 @@ Xem repo hiện tại để hiểu trạng thái ban đầu. Đọc những gì 
 
 - `git remote -v` và `.git/config`: đây có phải repo GitHub không? Repo nào?
 - `AGENTS.md` và `CLAUDE.md` ở gốc repo: có file nào tồn tại không? Đã có section `## Agent skills` trong file nào chưa?
-- `GLOSSARY.md` và `GLOSSARY-MAP.md` ở gốc repo, và các file cũ `CONTEXT.md` / `CONTEXT-MAP.md`. Nếu có file cũ, đề xuất `git mv` nó sang tên `GLOSSARY` tương ứng và đổi luôn các tên đó trong `docs/agents/domain.md`.
+- `GLOSSARY.md` và `GLOSSARY-MAP.md` ở gốc repo, và các file cũ `CONTEXT.md` / `CONTEXT-MAP.md`. Nếu có file cũ và nó là glossary các thuật ngữ domain (không phải, chẳng hạn, file ngữ cảnh cho agent mà `CLAUDE.md` link tới), đề xuất `git mv` nó sang tên `GLOSSARY` tương ứng và đổi luôn các tên đó trong `docs/agents/domain.md`.
 - `docs/adr/` và mọi thư mục `src/*/docs/adr/`
 - `docs/agents/`: output trước đây của skill này đã tồn tại chưa?
 - `.scratch/`: dấu hiệu cho thấy quy ước issue tracker bằng markdown cục bộ đang được dùng
