@@ -1,6 +1,6 @@
 {
   "name": "vskills",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "vskills: bộ skill tiếng Việt cho agent lập trình: hỏi vặn kế hoạch, spec/ticket, TDD, debug, code review, domain modeling và nhiều hơn.",
   "author": {
     "name": "vskills"

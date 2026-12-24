@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "vskills",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "source": "./",
       "description": "Bộ skill tiếng Việt cho agent lập trình (grilling, spec/ticket, TDD, code review, domain modeling...).",
       "category": "engineering",
