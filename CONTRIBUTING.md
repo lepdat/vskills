@@ -12,6 +12,8 @@
 Khi sync, đừng "sửa lại" những chỗ này cho giống bản gốc:
 
 - `setup-pre-commit`: upstream đã xoá skill này vì bước commit cuốn cả code đang làm dở của người dùng. vskills giữ skill và sửa bước đó: ghi lại `git status` từ đầu, chỉ stage đích danh file của skill, không commit khi đụng thay đổi có sẵn.
+- `implement`: có thêm mục "Báo cáo cuối" (tối đa 5 dòng: Xong / Còn / Cần bạn), vì báo cáo dài khiến người dùng phải hỏi lại "tóm lại là sao".
+- `wizard`: `_existing` và `write_env` trong `template.sh` hiểu thêm dòng `.env` viết tay dạng `export KEY=...` và `KEY="..." # ghi chú`; upstream làm hỏng giá trị ở hai dạng này.
 
 ## Kiểm tra
 

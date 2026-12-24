@@ -25,12 +25,12 @@ function runStage(fn, env, stdin) {
 }
 
 for (const fn of ["ask", "ask_secret"]) {
-  for (const saved of ['KEY="a\\nb"\n', 'KEY="a$b"\n', 'KEY="a"b"\n']) {
+  for (const saved of ['KEY="a\\nb"\n', 'KEY="a$b"\n', 'KEY="a"b"\n', 'KEY="a$b" # ghi chú\n', 'KEY="a\\"b" # ghi chú\n', 'export KEY="a$b"\n']) {
     test(`${fn}: Enter trên giá trị không giải mã được (${saved.trim()}) thì cảnh báo và hỏi lại`, { skip: !hasBash }, () => {
       const r = runStage(fn, saved, "\nmoi\n");
       assert.equal(r.status, 0, r.out);
       assert.match(r.out, /không đọc được giá trị KEY đã lưu/);
-      assert.equal(r.env, "KEY='moi'\n");
+      assert.equal(r.env, `${saved.startsWith("export ") ? "export " : ""}KEY='moi'\n`);
     });
   }
 
@@ -45,6 +45,20 @@ for (const fn of ["ask", "ask_secret"]) {
     assert.equal(r.status, 0, r.out);
     assert.equal(r.env, "KEY='cu'\n");
   });
+
+  for (const [saved, want] of [
+    ['KEY="cu" # ghi chú\n', "KEY='cu'\n"],
+    ['KEY="a#b" # "ghi chú"\n', "KEY='a#b'\n"],
+    ["KEY='cu' # it's\n", "KEY='cu'\n"],
+    ["KEY='a'\\'' #b'\n", "KEY='a'\\'' #b'\n"],
+    ["export KEY=cu\n", "export KEY='cu'\n"],
+  ]) {
+    test(`${fn}: Enter giữ đúng giá trị của dòng viết tay (${saved.trim()})`, { skip: !hasBash }, () => {
+      const r = runStage(fn, saved, "\n");
+      assert.equal(r.status, 0, r.out);
+      assert.equal(r.env, want);
+    });
+  }
 
   test(`${fn}: key chưa lưu thì Enter vẫn cho để trống`, { skip: !hasBash }, () => {
     const r = runStage(fn, "KHAC=1\n", "\n");

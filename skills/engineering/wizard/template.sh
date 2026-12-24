@@ -92,14 +92,18 @@ confirm() {
 # _existing KEY: giá trị hiện tại của KEY trong ENV_FILE, nếu có, đã gỡ dấu nháy
 # đơn của write_env hoặc dấu nháy kép của giá trị dotenv thông thường. Trả về 1
 # khi KEY chưa được lưu, và 2 khi đã lưu nhưng không giải mã được, để nơi gọi hỏi lại.
+# Hiểu cả dòng viết tay có tiền tố `export` hoặc ghi chú sau dấu nháy đóng.
 _existing() {
   [[ -f "$ENV_FILE" ]] || return 1
-  local line value sq="'\\''"; line=$(grep -E "^${1}=" "$ENV_FILE" | tail -n1) || return 1
+  local line value sq="'\\''"; line=$(grep -E "^(export[[:space:]]+)?${1}=" "$ENV_FILE" | tail -n1) || return 1
+  local single="^'([^']*)'[[:space:]]+#" double='^"([^"]*)"[[:space:]]*([[:space:]]#.*)?$'
   value="${line#*=}"
-  if [[ "$value" == \'*\' ]]; then value="${value:1:${#value}-2}"; value="${value//"$sq"/\'}"
-  elif [[ "$value" == \"*\" ]]; then
-    value="${value:1:${#value}-2}"
-    [[ "$value" == *[\\\$\"]* ]] && return 2   # có escape, $ hoặc ": không giải mã an toàn được; hỏi lại
+  if [[ "$value" =~ $single ]]; then value="${BASH_REMATCH[1]}"
+  elif [[ "$value" == \'*\' ]]; then value="${value:1:${#value}-2}"; value="${value//"$sq"/\'}"
+  elif [[ "$value" == \"* ]]; then
+    [[ "$value" =~ $double ]] || return 2        # có " bên trong hoặc nháy không đóng: hỏi lại
+    value="${BASH_REMATCH[1]}"
+    [[ "$value" == *[\\\$]* ]] && return 2   # có escape hoặc $: không giải mã an toàn được; hỏi lại
   fi
   printf '%s' "$value"
 }
@@ -146,15 +150,17 @@ ask_secret() {
   printf -v "$key" '%s' "$input"
 }
 
-# write_env KEY VALUE upsert KEY='VALUE' vào ENV_FILE (thay mọi dòng đã có)
+# write_env KEY VALUE upsert KEY='VALUE' vào ENV_FILE (thay mọi dòng đã có,
+# giữ tiền tố `export` nếu dòng cũ có)
 # và đặt $KEY. Idempotent. Tạo ENV_FILE với mode 0600; ghi xuyên qua
 # symlink và giữ nguyên mode của file đã có.
 write_env() {
-  local key="$1" value="$2" tmp sq="'\\''"
+  local key="$1" value="$2" tmp prefix="" sq="'\\''"
   [[ -e "$ENV_FILE" ]] || (umask 077 && : > "$ENV_FILE")
+  grep -qE "^export[[:space:]]+${key}=" "$ENV_FILE" && prefix="export "
   tmp=$(mktemp)
-  grep -vE "^${key}=" "$ENV_FILE" > "$tmp" || true
-  printf "%s='%s'\n" "$key" "${value//\'/$sq}" >> "$tmp"
+  grep -vE "^(export[[:space:]]+)?${key}=" "$ENV_FILE" > "$tmp" || true
+  printf "%s%s='%s'\n" "$prefix" "$key" "${value//\'/$sq}" >> "$tmp"
   cat "$tmp" > "$ENV_FILE"
   rm -f "$tmp"
   printf -v "$key" '%s' "$value"
