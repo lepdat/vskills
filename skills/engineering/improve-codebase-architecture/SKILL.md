@@ -51,7 +51,7 @@ Với mỗi ứng viên, render một card gồm:
 
 Kết thúc báo cáo bằng một section **Top recommendation**: ứng viên nào bạn sẽ xử lý trước và vì sao.
 
-**Dùng từ vựng của GLOSSARY.md cho domain, và từ vựng của `/codebase-design` cho kiến trúc.** Nếu `GLOSSARY.md` định nghĩa "Order," hãy nói "module tiếp nhận Order," chứ không nói "FooBarHandler," và không nói "Order service."
+**Dùng từ vựng của GLOSSARY.md cho domain, và từ vựng của skill `codebase-design` cho kiến trúc.** Nếu `GLOSSARY.md` định nghĩa "Order," hãy nói "module tiếp nhận Order," chứ không nói "FooBarHandler," và không nói "Order service."
 
 **Xung đột với ADR**: nếu một ứng viên mâu thuẫn với một ADR hiện có, chỉ nêu nó ra khi ma sát đủ thật để đáng xem lại ADR đó. Đánh dấu rõ trong card (ví dụ một callout cảnh báo: _"mâu thuẫn với ADR-0007, nhưng đáng mở lại vì…"_). Đừng liệt kê mọi đợt refactor lý thuyết mà ADR cấm.
 

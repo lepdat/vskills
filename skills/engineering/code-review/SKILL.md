@@ -63,13 +63,13 @@ Phát cả hai lời gọi subagent cùng lúc, ở foreground, và gom các bá
 
 - Cả hai lệnh diff và danh sách commit.
 - Danh sách các file nguồn chuẩn bạn tìm được ở bước 3, **cộng với bộ smell nền từ bước 3** dán vào đầy đủ (subagent không có cách nào khác để truy cập nó).
-- Bản brief: "Báo cáo, theo từng file/hunk khi phù hợp, (a) mọi chỗ diff vi phạm một chuẩn đã được ghi lại: trích dẫn chuẩn đó (file + quy tắc); và (b) mọi smell trong bộ nền mà bạn thấy: gọi tên nó và trích hunk. Phân biệt vi phạm cứng với nhận định chủ quan: vi phạm chuẩn đã ghi lại có thể là vi phạm cứng, nhưng smell trong bộ nền luôn là nhận định chủ quan, và một chuẩn đã ghi lại của repo thắng bộ nền. Bỏ qua thứ gì tooling đã tự kiểm. Dưới 400 từ."
+- Bản brief: "Báo cáo, theo từng file/hunk khi phù hợp, (a) mọi chỗ diff vi phạm một chuẩn đã được ghi lại: trích dẫn chuẩn đó (file + quy tắc); và (b) mọi smell trong bộ nền mà bạn thấy: gọi tên nó và trích hunk. Phân biệt vi phạm cứng với nhận định chủ quan: vi phạm chuẩn đã ghi lại có thể là vi phạm cứng, nhưng smell trong bộ nền luôn là nhận định chủ quan, và một chuẩn đã ghi lại của repo thắng bộ nền. Bỏ qua thứ gì tooling đã tự kiểm."
 
 **Prompt cho subagent Spec** nên gồm:
 
 - Cả hai lệnh diff và danh sách commit.
 - Đường dẫn hoặc nội dung đã lấy về của spec.
-- Bản brief: "Báo cáo: (a) các yêu cầu spec đặt ra mà bị thiếu hoặc làm dở; (b) hành vi trong diff mà không ai yêu cầu (phình phạm vi - scope creep); (c) các yêu cầu trông như đã được cài đặt nhưng phần cài đặt trông sai. Trích dòng spec cho mỗi phát hiện. Dưới 400 từ."
+- Bản brief: "Báo cáo: (a) các yêu cầu spec đặt ra mà bị thiếu hoặc làm dở; (b) hành vi trong diff mà không ai yêu cầu (phình phạm vi - scope creep); (c) các yêu cầu trông như đã được cài đặt nhưng phần cài đặt trông sai. Trích dòng spec cho mỗi phát hiện."
 
 Nếu không có spec, bỏ qua subagent Spec và ghi chú điều này trong báo cáo cuối.
 

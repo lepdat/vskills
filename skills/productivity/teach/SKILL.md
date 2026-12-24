@@ -94,6 +94,8 @@ Bài học được thiết kế quanh một kỹ năng mà người dùng sẽ 
 
 Kiến thức phải được thu thập trước từ các nguồn tin cậy. Dùng `RESOURCES.md` để theo dõi chúng. Bài học phải rải đầy trích dẫn - link tới nguồn bên ngoài để chống lưng cho mọi khẳng định. Điều đó làm bài học đáng tin hơn.
 
+Chỉ trích dẫn các URL bạn đã mở trong phiên này.
+
 Với việc thu nạp kiến thức, độ khó là kẻ thù. Nó ăn mất trí nhớ làm việc bạn cần để hiểu.
 
 ## Kỹ năng

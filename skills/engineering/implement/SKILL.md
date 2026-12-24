@@ -14,4 +14,4 @@ Chạy typecheck thường xuyên, chạy từng file test riêng lẻ thường
 
 Xong việc thì commit công việc vào branch hiện tại.
 
-Sau đó gọi Skill tool với "code-review" để review công việc. Commit các bản sửa chồng lên trên.
+Sau đó gọi Skill tool với "code-review" để review mọi commit đã tạo trong phiên này. Commit các bản sửa chồng lên trên.

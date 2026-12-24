@@ -49,6 +49,10 @@ Khi người dùng dùng một thuật ngữ mâu thuẫn với ngôn ngữ đã
 
 Khi người dùng dùng thuật ngữ mơ hồ hoặc bị quá tải nghĩa, đề xuất một thuật ngữ chuẩn chính xác. "Bạn đang nói 'account': ý bạn là Customer hay User? Hai cái đó khác nhau."
 
+### Định danh rõ danh từ chung
+
+Khi một danh từ chung (action, event, status, type) sẽ mang hai nghĩa trong cùng một context, **định danh rõ** nó bằng khái niệm sở hữu nó: **Message Action**, không phải **Action**. Giữa các context khác nhau thì để trần: bản thân context đã **định danh rõ** nó rồi.
+
 ### Bàn kịch bản cụ thể
 
 Khi đang bàn về quan hệ trong domain, thử lửa chúng bằng các kịch bản cụ thể. Nghĩ ra kịch bản dò vào các trường hợp biên và buộc người dùng phải chính xác về ranh giới giữa các khái niệm.

@@ -39,7 +39,7 @@ Tên repo, ngày, và một chú giải gọn: hộp viền liền = module, đ�
 
 ## Card ứng viên
 
-Sơ đồ gánh phần chính. Văn xuôi thưa, mộc, và dùng các thuật ngữ trong glossary (từ skill `/codebase-design`) mà không rườm rà.
+Sơ đồ gánh phần chính. Văn xuôi thưa, mộc, và dùng các thuật ngữ trong glossary (từ skill `codebase-design`) mà không rườm rà.
 
 Mỗi ứng viên là một `<article>`:
 
@@ -105,7 +105,7 @@ Một card lớn hơn. Tên ứng viên, một câu nói vì sao, link neo tới
 
 ## Giọng văn
 
-Lời thường, súc tích, nhưng các danh từ và động từ kiến trúc lấy thẳng từ skill `/codebase-design`. Súc tích không phải cái cớ để trôi khỏi thuật ngữ.
+Lời thường, súc tích, nhưng các danh từ và động từ kiến trúc lấy thẳng từ skill `codebase-design`. Súc tích không phải cái cớ để trôi khỏi thuật ngữ.
 
 **Dùng đúng:** module, interface, implementation (phần cài đặt), depth (độ sâu), deep, shallow, seam, adapter, leverage (đòn bẩy), locality (tính cục bộ).
 
@@ -120,4 +120,4 @@ Lời thường, súc tích, nhưng các danh từ và động từ kiến trúc
 
 **Các gạch đầu dòng Wins** gọi tên cái lợi bằng thuật ngữ trong glossary: *"tính cục bộ: bug tập trung trong một module"*, *"đòn bẩy: một interface, N chỗ gọi"*, *"interface co lại; phần cài đặt hấp thụ các wrapper"*. Đừng viết *"dễ bảo trì hơn"* hay *"code sạch hơn"*, vì những từ đó không có trong glossary và không xứng có chỗ.
 
-Không rào đón, không hắng giọng, không "đáng chú ý là…". Nếu một câu có thể thành gạch đầu dòng, biến nó thành gạch đầu dòng. Nếu một gạch đầu dòng có thể cắt, cắt nó. Nếu một thuật ngữ không có trong glossary của `/codebase-design`, tìm một từ có trong đó trước khi tự chế từ mới.
+Không rào đón, không hắng giọng, không "đáng chú ý là…". Nếu một câu có thể thành gạch đầu dòng, biến nó thành gạch đầu dòng. Nếu một gạch đầu dòng có thể cắt, cắt nó. Nếu một thuật ngữ không có trong glossary của `codebase-design`, tìm một từ có trong đó trước khi tự chế từ mới.
