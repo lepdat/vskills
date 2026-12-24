@@ -7,6 +7,12 @@
 - Không đổi `name:` trong frontmatter, tên thư mục hay tên lệnh `/...`: skill khác gọi theo đúng chữ đó.
 - Thêm skill mới thì khai báo đường dẫn trong `.claude-plugin/plugin.json`.
 
+## Chỗ cố ý khác upstream
+
+Khi sync, đừng "sửa lại" những chỗ này cho giống bản gốc:
+
+- `setup-pre-commit`: upstream đã xoá skill này vì bước commit cuốn cả code đang làm dở của người dùng. vskills giữ skill và sửa bước đó: ghi lại `git status` từ đầu, chỉ stage đích danh file của skill, không commit khi đụng thay đổi có sẵn.
+
 ## Kiểm tra
 
 ```bash
