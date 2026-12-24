@@ -90,7 +90,8 @@ confirm() {
 }
 
 # _existing KEY: giá trị hiện tại của KEY trong ENV_FILE, nếu có, đã gỡ dấu nháy
-# đơn của write_env hoặc dấu nháy kép của giá trị dotenv thông thường.
+# đơn của write_env hoặc dấu nháy kép của giá trị dotenv thông thường. Trả về 1
+# khi KEY chưa được lưu, và 2 khi đã lưu nhưng không giải mã được, để nơi gọi hỏi lại.
 _existing() {
   [[ -f "$ENV_FILE" ]] || return 1
   local line value sq="'\\''"; line=$(grep -E "^${1}=" "$ENV_FILE" | tail -n1) || return 1
@@ -98,21 +99,27 @@ _existing() {
   if [[ "$value" == \'*\' ]]; then value="${value:1:${#value}-2}"; value="${value//"$sq"/\'}"
   elif [[ "$value" == \"*\" ]]; then
     value="${value:1:${#value}-2}"
-    [[ "$value" == *[\\\$\"]* ]] && return 1   # có escape, $ hoặc ": không giải mã an toàn được; hỏi lại
+    [[ "$value" == *[\\\$\"]* ]] && return 2   # có escape, $ hoặc ": không giải mã an toàn được; hỏi lại
   fi
   printf '%s' "$value"
 }
 
 # ask KEY "Prompt" đọc một giá trị vào $KEY. Khi chạy lại, đưa giá trị .env hiện có
 # làm mặc định (Enter để giữ). Nhập hiển thị (không bí mật), chỉnh sửa
-# bằng Readline. Thất bại khi gặp EOF mà không có gì được nhập.
+# bằng Readline. Thất bại khi gặp EOF mà không có gì được nhập. Giá trị đã lưu mà
+# không giải mã được thì phải gõ lại: chỉ nhấn Enter sẽ bị hỏi lại.
 ask() {
-  local key="$1" prompt="$2" current input s=$'\001' e=$'\002' p rc=0
-  current=$(_existing "$key" || true)
+  local key="$1" prompt="$2" current input s=$'\001' e=$'\002' p rc=0 existing_rc=0
+  current=$(_existing "$key") || existing_rc=$?
   # Readline cần mã màu được bọc trong \001..\002 để đặt đúng con trỏ.
   p="  $s$BOLD$e$prompt$s$RESET$e "
   [[ -n "$current" ]] && p+="$s$DIM$e[Enter để giữ giá trị hiện tại]$s$RESET$e "
-  read -e -r -p "$p" input || rc=1
+  while :; do
+    input=""
+    read -e -r -p "$p" input || rc=1
+    (( existing_rc == 2 && !rc )) && [[ -z "$input" ]] || break
+    warn "không đọc được giá trị $key đã lưu trong $ENV_FILE, hãy nhập lại"
+  done
   if (( rc )) && [[ -z "$input" ]]; then return 1; fi
   [[ -z "$input" && -n "$current" ]] && input="$current"
   printf -v "$key" '%s' "$input"
@@ -120,15 +127,20 @@ ask() {
 
 # ask_secret KEY "Prompt" giống ask, nhưng phần nhập bị ẩn.
 ask_secret() {
-  local key="$1" prompt="$2" current input rc=0
-  current=$(_existing "$key" || true)
-  if [[ -n "$current" ]]; then
-    printf '  %s%s%s %s[Enter để giữ giá trị hiện tại]%s ' "$BOLD" "$prompt" "$RESET" "$DIM" "$RESET"
-  else
-    printf '  %s%s%s ' "$BOLD" "$prompt" "$RESET"
-  fi
-  read -rs input || rc=1
-  printf '\n'
+  local key="$1" prompt="$2" current input rc=0 existing_rc=0
+  current=$(_existing "$key") || existing_rc=$?
+  while :; do
+    if [[ -n "$current" ]]; then
+      printf '  %s%s%s %s[Enter để giữ giá trị hiện tại]%s ' "$BOLD" "$prompt" "$RESET" "$DIM" "$RESET"
+    else
+      printf '  %s%s%s ' "$BOLD" "$prompt" "$RESET"
+    fi
+    input=""
+    read -rs input || rc=1
+    printf '\n'
+    (( existing_rc == 2 && !rc )) && [[ -z "$input" ]] || break
+    warn "không đọc được giá trị $key đã lưu trong $ENV_FILE, hãy nhập lại"
+  done
   if (( rc )) && [[ -z "$input" ]]; then return 1; fi
   [[ -z "$input" && -n "$current" ]] && input="$current"
   printf -v "$key" '%s' "$input"
